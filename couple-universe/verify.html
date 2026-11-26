@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifikasi Email — Our Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi utama</a>
+  <div class="auth-shell">
+    <header class="auth-header">
+      <div class="auth-header__inner">
+        <a class="btn btn-ghost btn--sm" href="index.html">Kembali ke halaman utama</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="auth-main page-transition" tabindex="-1">
+      <section class="card auth-card" aria-labelledby="verify-title">
+        <h1 id="verify-title" class="page-header__title">Verifikasi Email</h1>
+        <p id="verify-message" class="page-header__subtitle" style="margin-top: var(--space-2); margin-bottom: var(--space-6);">
+          Email kamu harus dikonfirmasi terlebih dahulu melalui tautan yang kami kirim ke kotak masuk.
+        </p>
+        <div id="verify-actions" style="display: flex; flex-direction: column; gap: var(--space-3);">
+          <a id="verify-primary-action" class="btn btn-primary" href="login.html">Kembali ke Masuk</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/pages/verify.js"></script>
+</body>
+</html>

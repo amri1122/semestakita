@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Our Little Universe — Dashboard (Beranda) Styles
+   ========================================================================== */
+
+.dashboard-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Calm Hero Gradient Card */
+.dash-hero {
+  background: linear-gradient(135deg, var(--white) 0%, var(--blush) 100%);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .dash-hero {
+    padding: var(--space-8);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dash-hero__greeting {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--mauve-strong);
+  margin-bottom: var(--space-1);
+}
+
+.dash-hero__title {
+  font-size: clamp(1.5rem, 3.5vw, 2.125rem);
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.dash-hero__subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+}
+
+/* Couple Avatars Row */
+.couple-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.partner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-full);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.partner-chip__avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--blush);
+  border: 1px solid var(--rose);
+  color: var(--mauve-strong);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.partner-chip__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.partner-chip__name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.partner-chip--waiting {
+  border-style: dashed;
+  background-color: rgba(255, 248, 240, 0.72);
+  padding-inline: var(--space-3);
+  min-height: 44px;
+}
+
+/* Metrics Row (Counter + Anniversary Countdown) */
+.dash-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .dash-metrics {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.counter-card__heading,
+.countdown-card__heading,
+.daily-card__heading {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 480px) {
+  .counter-grid {
+    gap: var(--space-3);
+  }
+}
+
+.counter-unit {
+  background-color: var(--cream);
+  border: 1px solid var(--rose-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.counter-unit__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.counter-unit__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.counter-card__since {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-3);
+}
+
+.countdown-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 600;
+  color: var(--mauve-strong);
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.countdown-card__sentence {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+}
+
+/* Daily Message Card */
+.daily-card__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: var(--space-3);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.daily-card__meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.daily-card__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.daily-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.daily-card__form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Quick Links (5 main sections) */
+.quick-links-heading {
+  font-size: var(--text-lg);
+  color: var(--ink);
+  margin-bottom: var(--space-3);
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 540px) {
+  .quick-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .quick-links-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.quick-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--white);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.quick-link-card:hover {
+  border-color: var(--mauve);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.quick-link-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--blush);
+  color: var(--mauve-strong);
+  display: grid;
+  place-items: center;
+}
+
+.quick-link-card__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quick-link-card__desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Welcome notice for newly created couple space */
+.welcome-note {
+  background-color: var(--cream);
+  border: 1px dashed var(--rose);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}

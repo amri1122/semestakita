@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Our Little Universe — Our Story (Timeline) Styles
+   ========================================================================== */
+
+.story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.story-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.story-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-left: var(--space-6);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: 2px;
+  background-color: var(--rose-border);
+}
+
+.timeline-item {
+  position: relative;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+}
+
+.timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.timeline-item__dot {
+  position: absolute;
+  left: calc(-1 * var(--space-6) + 2px);
+  top: var(--space-5);
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  border: 3px solid var(--mauve-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.timeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.timeline-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.timeline-card__date {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--mauve-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.timeline-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.timeline-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.timeline-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.timeline-card__actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.timeline-card__photo {
+  max-width: 420px;
+}

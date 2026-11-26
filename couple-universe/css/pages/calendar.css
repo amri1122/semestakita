@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Our Little Universe — Special Days Calendar Styles
+   ========================================================================== */
+
+.calendar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.calendar-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: linear-gradient(135deg, var(--white) 0%, var(--blush) 100%);
+}
+
+.calendar-countdown__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.calendar-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .calendar-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.cal-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.cal-month-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-bottom: var(--space-2);
+}
+
+.cal-day {
+  position: relative;
+  min-height: 44px;
+  padding: 4px 2px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  background-color: transparent;
+}
+
+.cal-day:hover {
+  background-color: var(--blush);
+}
+
+.cal-day.is-today {
+  border-color: var(--rose);
+}
+
+.cal-day[aria-selected="true"] {
+  background-color: var(--blush);
+  border-color: var(--mauve-strong);
+  font-weight: 600;
+}
+
+.cal-day__dots {
+  display: flex;
+  gap: 3px;
+}
+
+.cal-day__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--mauve-strong);
+}
+
+/* Agenda Panel */
+.agenda-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.agenda-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.agenda-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.agenda-item {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--cream);
+  border: 1px solid var(--rose-soft);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.agenda-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.agenda-item__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.agenda-item__desc {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+/* Muted palette category tags */
+.cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink);
+  border: 1px solid var(--rose-border);
+  background-color: var(--blush);
+}
+
+.cat-tag--anniversary { background-color: #F8E8EC; border-color: #DFA5B5; }
+.cat-tag--birthday { background-color: #F5ECE3; border-color: #DEC6B6; }
+.cat-tag--first_date { background-color: #F3E2E8; border-color: #D8A9B8; }
+.cat-tag--holiday { background-color: #EFE9E4; border-color: #D3C4BA; }
+.cat-tag--personal { background-color: #FFF8F0; border-color: #E3C9D1; }
+.cat-tag--memory { background-color: #EAE0E5; border-color: #C7AAB6; }

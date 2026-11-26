@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Our Little Universe — Soundtrack (Lagu Kita) Styles
+   ========================================================================== */
+
+.soundtrack-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.soundtrack-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.song-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.song-group__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--ink);
+}
+
+.songs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .songs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.song-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.song-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.song-card__cover {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--blush);
+  border: 1px solid var(--rose-border);
+  color: var(--mauve-strong);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.song-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.song-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.song-card__artist {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.song-card__note {
+  font-size: var(--text-sm);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.song-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.song-embed-slot {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.song-embed-slot iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.song-embed-slot--youtube iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.song-embed-slot--spotify iframe {
+  height: 152px;
+}

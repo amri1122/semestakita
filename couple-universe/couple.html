@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruang Berdua — Our Little Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi utama</a>
+  <div class="auth-shell">
+    <header class="auth-header">
+      <div class="auth-header__inner">
+        <a class="btn btn-ghost btn--sm" href="index.html">Halaman Utama</a>
+        <button id="couple-signout-btn" type="button" class="btn btn-ghost btn--sm">Keluar</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="auth-main page-transition" tabindex="-1" hidden>
+      <section class="card auth-card" aria-labelledby="couple-title">
+        <!-- View when user is NOT yet in an active space -->
+        <div id="couple-setup-view">
+          <h1 id="couple-title" class="page-header__title">Ruang Berdua</h1>
+          <p class="page-header__subtitle" style="margin-bottom: var(--space-5);">Buat ruang baru untuk kalian atau masukkan kode undangan dari pasangan.</p>
+
+          <div id="couple-tabs" class="tabs-list" role="tablist" aria-label="Pilih cara bergabung">
+            <button id="tab-create" type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-create">Buat Ruang Kita</button>
+            <button id="tab-join" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-join" tabindex="-1">Gabung dengan Kode</button>
+          </div>
+
+          <div id="panel-create" role="tabpanel" aria-labelledby="tab-create">
+            <form id="create-space-form" class="auth-form" novalidate>
+              <div id="create-space-alert" class="form-alert form-alert--error" role="alert" hidden></div>
+
+              <div class="field">
+                <label class="field-label" for="space-name">Nama ruang berdua</label>
+                <input id="space-name" name="spaceName" type="text" class="input" maxlength="80" required placeholder="Contoh: Semesta Raka &amp; Dinda">
+                <p id="space-name-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="space-start-date">Tanggal mulai bersama (opsional)</label>
+                <input id="space-start-date" name="startDate" type="date" class="input">
+              </div>
+
+              <button id="create-space-submit" type="submit" class="btn btn-primary btn--lg">Buat Ruang &amp; Kode Undangan</button>
+            </form>
+          </div>
+
+          <div id="panel-join" role="tabpanel" aria-labelledby="tab-join" hidden>
+            <form id="join-space-form" class="auth-form" novalidate>
+              <div id="join-space-alert" class="form-alert form-alert--error" role="alert" hidden></div>
+
+              <div class="field">
+                <label class="field-label" for="invite-code-input">Kode undangan</label>
+                <input id="invite-code-input" name="code" type="text" class="input code-input" maxlength="12" autocomplete="off" required placeholder="10 karakter kode">
+                <p class="field-hint">Masukkan 10 karakter huruf dan angka dari pasanganmu.</p>
+                <p id="invite-code-error" class="field-error" hidden></p>
+              </div>
+
+              <button id="join-space-submit" type="submit" class="btn btn-primary btn--lg">Gabung ke Ruang</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- View when space is created or user already belongs to an active space -->
+        <div id="couple-active-view" hidden>
+          <h1 id="active-space-name" class="page-header__title">Ruang Berdua</h1>
+          <p id="active-space-meta" class="page-header__subtitle" style="margin-bottom: var(--space-5);"></p>
+
+          <div id="invite-result-box" class="invite-box" style="margin-bottom: var(--space-5);" hidden>
+            <p class="field-label">Kode undangan siap dibagikan</p>
+            <div id="invite-code-display" class="invite-box__code"></div>
+            <p id="invite-expiry-display" class="field-hint"></p>
+            <p class="field-hint">Kode ini hanya tampil sekali. Simpan atau bagikan kepada pasangan sebelum kedaluwarsa.</p>
+            <div class="invite-box__actions">
+              <button id="copy-code-btn" type="button" class="btn btn-secondary btn--sm">Salin Kode</button>
+              <button id="share-code-btn" type="button" class="btn btn-ghost btn--sm">Bagikan</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+            <a class="btn btn-primary btn--lg" href="dashboard.html">Masuk ke Beranda</a>
+            <button id="regenerate-code-btn" type="button" class="btn btn-secondary" hidden>Buat Kode Baru</button>
+            <button id="disconnect-space-btn" type="button" class="btn btn-ghost btn--sm">Putuskan Ruang Berdua</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/pages/couple.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Ilustrasi album foto hangat berdua di bawah langit senja">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8F0"/>
+      <stop offset="55%" stop-color="#F8E8EC"/>
+      <stop offset="100%" stop-color="#EAD0D8"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFA5B5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#C6899B" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A86D80" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#795B65" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="480" fill="url(#sky)"/>
+
+  <!-- Warm setting sun / moon glow -->
+  <circle cx="465" cy="145" r="56" fill="#FFF8F0" opacity="0.82"/>
+  <circle cx="465" cy="145" r="88" fill="#FFF8F0" opacity="0.28"/>
+
+  <!-- Subtle stars -->
+  <circle cx="130" cy="95" r="2.2" fill="#A86D80" opacity="0.35"/>
+  <circle cx="210" cy="72" r="1.6" fill="#A86D80" opacity="0.28"/>
+  <circle cx="330" cy="108" r="2" fill="#A86D80" opacity="0.3"/>
+
+  <!-- Soft hills -->
+  <path d="M0 320 Q160 250 340 300 T640 285 L640 480 L0 480 Z" fill="url(#hillBack)"/>
+  <path d="M0 365 Q210 315 410 355 T640 340 L640 480 L0 480 Z" fill="url(#hillFront)"/>
+
+  <!-- Quiet silhouettes sitting together on the ridge -->
+  <g fill="#5A3F48">
+    <circle cx="282" cy="316" r="13"/>
+    <path d="M266 355 C266 334, 298 334, 298 355 Z"/>
+    <circle cx="315" cy="321" r="12"/>
+    <path d="M300 357 C300 337, 330 337, 330 357 Z"/>
+  </g>
+</svg>

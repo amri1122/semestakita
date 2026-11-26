@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Our Little Universe — Love Letters Styles & Envelope Animation
+   ========================================================================== */
+
+.letters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.letters-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.letters-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: var(--blush);
+  border: 1px solid var(--rose-soft);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 640px) {
+  .letters-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .letters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .letters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Envelope Card Styles (CSS-only, 3 styles) */
+.letter-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+  width: 100%;
+  background-color: var(--white);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+}
+
+.letter-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.letter-card--env-1 {
+  background: linear-gradient(155deg, var(--white) 0%, var(--cream) 100%);
+}
+
+.letter-card--env-2 {
+  background: linear-gradient(155deg, var(--white) 0%, var(--blush) 100%);
+}
+
+.letter-card--env-3 {
+  background: linear-gradient(155deg, #FDF7F8 0%, #F2DCE3 100%);
+}
+
+.letter-card__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--mauve-strong);
+}
+
+.letter-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.letter-card__meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Compose Previews */
+.style-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.style-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--rose-soft);
+  background-color: var(--white);
+  font-size: var(--text-xs);
+  color: var(--text-body);
+}
+
+.style-swatch[aria-pressed="true"] {
+  border-color: var(--mauve-strong);
+  background-color: var(--blush);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.style-swatch__chip {
+  width: 100%;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rose-border);
+}
+
+.swatch-env-1 { background: linear-gradient(135deg, #FFF8F0, #F8E8EC); }
+.swatch-env-2 { background: linear-gradient(135deg, #F8E8EC, #EED0DA); }
+.swatch-env-3 { background: linear-gradient(135deg, #F4DCE3, #DFA5B5); }
+
+.swatch-paper-1 { background-color: #FFFDF9; }
+.swatch-paper-2 {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 7px, rgba(223, 165, 181, 0.45) 7px 8px);
+}
+.swatch-paper-3 {
+  background-color: #FFF8F0;
+  box-shadow: inset 0 0 0 3px #FFF8F0, inset 0 0 0 4px #DFA5B5;
+}
+
+/* Paper styles when reading */
+.letter-sheet {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rose-border);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.letter-sheet--1 {
+  background-color: #FFFDF9;
+}
+
+.letter-sheet--2 {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 29px,
+    rgba(223, 165, 181, 0.25) 29px 30px
+  );
+}
+
+.letter-sheet--3 {
+  background-color: var(--cream);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--rose-border), var(--shadow-sm);
+}
+
+.letter-sheet__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.letter-sheet__meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.letter-sheet__body {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Envelope Opening Stage (< 1.2s total; instant fade under reduced motion) */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.envelope-trigger {
+  position: relative;
+  width: min(100%, 320px);
+  height: 200px;
+  perspective: 800px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--rose-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.envelope-trigger--1 { background: linear-gradient(155deg, #FFF8F0 0%, #F8E8EC 100%); }
+.envelope-trigger--2 { background: linear-gradient(155deg, #F8E8EC 0%, #F0D2DC 100%); }
+.envelope-trigger--3 { background: linear-gradient(155deg, #F4DCE3 0%, #E7C0CD 100%); }
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(223, 165, 181, 0.45) 0%, rgba(248, 232, 236, 0.85) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 450ms var(--ease-out);
+  pointer-events: none;
+}
+
+.envelope-trigger.is-opening .envelope-flap {
+  transform: rotateX(-165deg);
+}
+
+@keyframes letterSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-sheet--reveal {
+  animation: letterSlideUp 450ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-flap {
+    transition: opacity 150ms linear;
+  }
+  .envelope-trigger.is-opening .envelope-flap {
+    transform: none;
+    opacity: 0;
+  }
+  @keyframes letterFadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .letter-sheet--reveal {
+    animation: letterFadeOnly 150ms linear both;
+  }
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit Tests — js/utils.js</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <main class="container" style="padding-block: var(--space-8);">
+    <h1 class="page-header__title">Pengujian Utilitas (js/utils.js)</h1>
+    <p id="test-summary" class="page-header__subtitle" style="margin-bottom: var(--space-5);"></p>
+    <ul id="test-results" class="card" style="display: flex; flex-direction: column; gap: var(--space-2);"></ul>
+  </main>
+
+  <script type="module">
+    import {
+      daysBetween,
+      detectMimeByMagicBytes,
+      expandSpecialDaysForYears,
+      formatDate,
+      getGreetingByHour,
+      getNextAnniversaryCountdown,
+      getNextSpecialDayCountdown,
+      getTodaySpecialReminders,
+      monthsBetween,
+      parseMusicEmbedUrl,
+      relationshipDuration,
+      stripExif,
+      toDateOnlyString,
+      validateMedia,
+      yearsBetween,
+    } from '../js/utils.js';
+    import {
+      calculateChallengeStreak,
+      calculateMatchScore,
+      calculateQuizScore,
+    } from '../js/games/scoring.js';
+
+    const results = [];
+
+    function assertEqual(name, actual, expected) {
+      const pass = JSON.stringify(actual) === JSON.stringify(expected);
+      results.push({ name, pass, actual, expected });
+    }
+
+    async function runTests() {
+      // 1. Acceptance criteria: start date today -> 0 tahun 0 bulan 0 hari
+      const todaySame = relationshipDuration('2026-11-26', '2026-11-26', 'Asia/Jakarta');
+      assertEqual(
+        'Start date today -> 0 tahun 0 bulan 0 hari',
+        { years: todaySame.years, months: todaySame.months, days: todaySame.days },
+        { years: 0, months: 0, days: 0 }
+      );
+
+      // 2. Acceptance criteria: 1 Feb 2024 to 1 Mar 2026 -> 2 tahun 1 bulan 0 hari
+      const febToMar = relationshipDuration('2024-02-01', '2026-03-01', 'Asia/Jakarta');
+      assertEqual(
+        '1 Feb 2024 -> 1 Mar 2026 = 2 tahun 1 bulan 0 hari',
+        { years: febToMar.years, months: febToMar.months, days: febToMar.days },
+        { years: 2, months: 1, days: 0 }
+      );
+      assertEqual('yearsBetween(2024-02-01, 2026-03-01)', yearsBetween('2024-02-01', '2026-03-01', 'Asia/Jakarta'), 2);
+      assertEqual('monthsBetween(2024-02-01, 2026-03-01)', monthsBetween('2024-02-01', '2026-03-01', 'Asia/Jakarta'), 25);
+      assertEqual('daysBetween(2024-02-01, 2026-03-01)', daysBetween('2024-02-01', '2026-03-01', 'Asia/Jakarta'), 759);
+
+      // 3. Calendar month clamping & leap year edge cases
+      const jan31ToMar1 = relationshipDuration('2024-01-31', '2024-03-01', 'Asia/Jakarta');
+      assertEqual(
+        '2024-01-31 -> 2024-03-01 (tahun kabisat) = 0 tahun 1 bulan 1 hari',
+        { years: jan31ToMar1.years, months: jan31ToMar1.months, days: jan31ToMar1.days },
+        { years: 0, months: 1, days: 1 }
+      );
+
+      const leapDayToNonLeap = relationshipDuration('2024-02-29', '2025-02-28', 'Asia/Jakarta');
+      assertEqual(
+        '2024-02-29 -> 2025-02-28 = 1 tahun 0 bulan 0 hari',
+        { years: leapDayToNonLeap.years, months: leapDayToNonLeap.months, days: leapDayToNonLeap.days },
+        { years: 1, months: 0, days: 0 }
+      );
+
+      // 4. Anniversary countdown
+      const onDay = getNextAnniversaryCountdown('2024-02-14', '2026-02-14', 'Asia/Jakarta');
+      assertEqual('Anniversary countdown on the day itself (isToday)', onDay.isToday, true);
+      assertEqual('Anniversary countdown on the day itself (daysLeft)', onDay.daysLeft, 0);
+
+      const dayBefore = getNextAnniversaryCountdown('2024-02-14', '2026-02-13', 'Asia/Jakarta');
+      assertEqual('Anniversary countdown 1 day before', dayBefore.daysLeft, 1);
+
+      const dayAfter = getNextAnniversaryCountdown('2024-02-14', '2026-02-15', 'Asia/Jakarta');
+      assertEqual('Anniversary countdown 1 day after (next year 2027)', dayAfter.daysLeft, 364);
+
+      // 5. Timezone awareness across UTC vs Asia/Jakarta (+07:00)
+      const boundaryInstant = new Date('2026-11-26T18:00:00Z');
+      assertEqual('toDateOnlyString UTC', toDateOnlyString(boundaryInstant, 'UTC'), '2026-11-26');
+      assertEqual('toDateOnlyString Asia/Jakarta (+7)', toDateOnlyString(boundaryInstant, 'Asia/Jakarta'), '2026-11-27');
+
+      // 6. formatDate id-ID
+      assertEqual("formatDate('2024-02-14', 'long')", formatDate('2024-02-14', 'long', 'Asia/Jakarta'), '14 Februari 2024');
+      assertEqual("formatDate('2024-02-14', 'short')", formatDate('2024-02-14', 'short', 'Asia/Jakarta'), '14 Feb 2024');
+
+      // 7. Greeting by local hour
+      assertEqual('Greeting 04:00', getGreetingByHour(4), 'Selamat pagi');
+      assertEqual('Greeting 09:59', getGreetingByHour(9), 'Selamat pagi');
+      assertEqual('Greeting 10:00', getGreetingByHour(10), 'Selamat siang');
+      assertEqual('Greeting 14:59', getGreetingByHour(14), 'Selamat siang');
+      assertEqual('Greeting 15:00', getGreetingByHour(15), 'Selamat sore');
+      assertEqual('Greeting 17:59', getGreetingByHour(17), 'Selamat sore');
+      assertEqual('Greeting 18:00', getGreetingByHour(18), 'Selamat malam');
+      assertEqual('Greeting 03:59', getGreetingByHour(3), 'Selamat malam');
+
+      // 8. Magic-byte detection & validateMedia
+      assertEqual(
+        'Magic bytes JPEG',
+        detectMimeByMagicBytes(new Uint8Array([0xff, 0xd8, 0xff, 0xe0])),
+        { mimeType: 'image/jpeg', mediaType: 'image' }
+      );
+      assertEqual(
+        'Magic bytes PNG',
+        detectMimeByMagicBytes(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+        { mimeType: 'image/png', mediaType: 'image' }
+      );
+      assertEqual(
+        'Magic bytes HEIC',
+        detectMimeByMagicBytes(new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63])),
+        { mimeType: 'image/heic', mediaType: 'image' }
+      );
+      assertEqual(
+        'Magic bytes MP4',
+        detectMimeByMagicBytes(new Uint8Array([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d])),
+        { mimeType: 'video/mp4', mediaType: 'video' }
+      );
+
+      // .exe (MZ) renamed to .jpg must fail
+      const fakeExeFile = new File([new Uint8Array([0x4d, 0x5a, 0x90, 0x00])], 'malware.jpg', {
+        type: 'image/jpeg',
+      });
+      const fakeExeCheck = await validateMedia(fakeExeFile);
+      assertEqual('Renamed .exe to .jpg rejected', fakeExeCheck.valid, false);
+
+      // 12 MB JPEG must fail
+      const bigJpgHeader = new Uint8Array(12 * 1024 * 1024);
+      bigJpgHeader.set([0xff, 0xd8, 0xff, 0xe0], 0);
+      const bigImageFile = new File([bigJpgHeader], 'big.jpg', { type: 'image/jpeg' });
+      const bigImageCheck = await validateMedia(bigImageFile);
+      assertEqual('12 MB image rejected', bigImageCheck.valid, false);
+
+      // 9. EXIF APP1 stripping on real JPEG
+      const c = document.createElement('canvas');
+      c.width = 16;
+      c.height = 16;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#A86D80';
+      ctx.fillRect(0, 0, 16, 16);
+      const baseJpgBlob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
+      const baseBytes = new Uint8Array(await baseJpgBlob.arrayBuffer());
+      // Inject synthetic APP1 (FF E1) "Exif\0\0GPS_TEST" segment right after SOI (FF D8)
+      const exifPayload = new TextEncoder().encode('Exif\0\0GPS_TEST');
+      const segLen = exifPayload.length + 2;
+      const withExif = new Uint8Array(baseBytes.length + 2 + segLen);
+      withExif.set(baseBytes.slice(0, 2), 0); // FF D8
+      withExif.set([0xff, 0xe1, (segLen >> 8) & 0xff, segLen & 0xff], 2);
+      withExif.set(exifPayload, 6);
+      withExif.set(baseBytes.slice(2), 6 + exifPayload.length);
+
+      const exifFile = new File([withExif], 'gps.jpg', { type: 'image/jpeg' });
+      const exifCheck = await validateMedia(exifFile);
+      assertEqual('Valid JPEG with EXIF passes validateMedia', exifCheck.valid, true);
+
+      const strippedRes = await stripExif(exifFile, 'image/jpeg');
+      const strippedBytes = new Uint8Array(await strippedRes.file.arrayBuffer());
+      const strippedText = new TextDecoder('latin1').decode(strippedBytes);
+      assertEqual('stripExif sets stripped=true', strippedRes.stripped, true);
+      assertEqual('stripExif removes GPS/Exif payload', strippedText.includes('GPS_TEST'), false);
+
+      // 10. Stage 6 recurrence: 14 Feb 2025 -> Feb 2026 & 2027, plus Feb 29 -> Feb 28 in non-leap years
+      const sampleEvents = [
+        { id: '1', title: 'Hari Jadi', event_date: '2025-02-14', recurs_yearly: true, reminder_days: 3 },
+        { id: '2', title: 'Kabisat', event_date: '2024-02-29', recurs_yearly: true, reminder_days: 1 },
+      ];
+      const expanded = expandSpecialDaysForYears(sampleEvents, [2025, 2026, 2027, 2028]);
+      assertEqual(
+        'Anniversary 2025-02-14 expands to 2026-02-14 & 2027-02-14',
+        expandSpecialDaysForYears([sampleEvents[0]], [2026, 2027]).map((e) => e.occurrenceDate),
+        ['2026-02-14', '2027-02-14']
+      );
+      const leapOccs = expanded.filter((e) => e.event.id === '2');
+      assertEqual(
+        'Feb 29 expands to Feb 28 in non-leap 2025/2026/2027 and Feb 29 in leap 2028',
+        leapOccs.map((e) => ({ date: e.occurrenceDate, adj: e.isLeapAdjusted })),
+        [
+          { date: '2025-02-28', adj: true },
+          { date: '2026-02-28', adj: true },
+          { date: '2027-02-28', adj: true },
+          { date: '2028-02-29', adj: false },
+        ]
+      );
+      const nextCountdown = getNextSpecialDayCountdown(sampleEvents, '2026-02-20', 'Asia/Jakarta');
+      assertEqual('Next event after 2026-02-20 is Kabisat on 2026-02-28 (8 days left)', {
+        title: nextCountdown.event.title,
+        date: nextCountdown.occurrenceDate,
+        daysLeft: nextCountdown.daysLeft,
+      }, {
+        title: 'Kabisat',
+        date: '2026-02-28',
+        daysLeft: 8,
+      });
+      const remindersToday = getTodaySpecialReminders(sampleEvents, '2026-02-27', 'Asia/Jakarta');
+      assertEqual(
+        'Reminder window starts 1 day before 2026-02-28',
+        remindersToday.map((r) => r.event.title),
+        ['Kabisat']
+      );
+
+      // 11. Stage 7 game scoring tests (0, half, full) & challenge streak
+      assertEqual(
+        'Quiz score 0 (0/4)',
+        calculateQuizScore([
+          { guess: 'Teh', expected: 'Kopi' },
+          { guess: 'Biru', expected: 'Merah' },
+          { guess: 'Pantai', expected: 'Gunung' },
+          { guess: 'Pagi', expected: 'Malam' },
+        ]),
+        { correct: 0, total: 4, percentage: 0 }
+      );
+      assertEqual(
+        'Quiz score half (2/4 = 50%, case/space insensitive)',
+        calculateQuizScore([
+          { guess: ' kopi ', expected: 'Kopi' },
+          { guess: 'Biru', expected: 'Merah' },
+          { guess: 'GUNUNG', expected: 'gunung' },
+          { guess: 'Pagi', expected: 'Malam' },
+        ]),
+        { correct: 2, total: 4, percentage: 50 }
+      );
+      assertEqual(
+        'Quiz score full (4/4 = 100%)',
+        calculateQuizScore([
+          { guess: 'Kopi', expected: 'kopi' },
+          { guess: 'Merah', expected: 'merah' },
+          { guess: 'Gunung', expected: 'gunung' },
+          { guess: 'Malam', expected: 'malam' },
+        ]),
+        { correct: 4, total: 4, percentage: 100 }
+      );
+      assertEqual(
+        'Match score this_or_that (0, half, full)',
+        [
+          calculateMatchScore([{ a: 'A', b: 'B' }, { a: 'B', b: 'A' }]).percentage,
+          calculateMatchScore([{ a: 'A', b: 'A' }, { a: 'B', b: 'A' }]).percentage,
+          calculateMatchScore([{ a: 'A', b: 'A' }, { a: 'B', b: 'B' }]).percentage,
+        ],
+        [0, 50, 100]
+      );
+      assertEqual(
+        'Challenge streak consecutive days',
+        calculateChallengeStreak(['2026-11-24', '2026-11-25', '2026-11-26'], '2026-11-26'),
+        3
+      );
+
+      // 12. Stage 8 Spotify & YouTube URL validation
+      assertEqual(
+        'Valid Spotify track URL -> embed',
+        parseMusicEmbedUrl('https://open.spotify.com/intl-id/track/4cOdK2wGLETKBW3PvgPWqT?si=abc', 'spotify'),
+        {
+          valid: true,
+          provider: 'spotify',
+          normalizedUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
+          embedUrl: 'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+          error: '',
+        }
+      );
+      assertEqual(
+        'Valid YouTube youtu.be URL -> youtube-nocookie embed',
+        parseMusicEmbedUrl('https://youtu.be/dQw4w9WgXcQ?t=10', 'youtube'),
+        {
+          valid: true,
+          provider: 'youtube',
+          normalizedUrl: 'https://youtu.be/dQw4w9WgXcQ?t=10',
+          embedUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
+          error: '',
+        }
+      );
+      assertEqual(
+        'Spotify link pointing to non-Spotify host rejected',
+        parseMusicEmbedUrl('https://evil.com/open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT', 'spotify').valid,
+        false
+      );
+      assertEqual(
+        'Spotify provider rejects YouTube host',
+        parseMusicEmbedUrl('https://youtu.be/dQw4w9WgXcQ', 'spotify').valid,
+        false
+      );
+      assertEqual(
+        'Non-HTTPS javascript URL rejected',
+        parseMusicEmbedUrl('javascript:alert(1)', 'youtube').valid,
+        false
+      );
+
+      const passed = results.filter((r) => r.pass).length;
+      const failed = results.length - passed;
+
+      const summaryEl = document.getElementById('test-summary');
+      summaryEl.textContent = `${passed}/${results.length} pengujian lulus${failed ? `, ${failed} gagal` : ''}.`;
+      summaryEl.dataset.passed = String(passed);
+      summaryEl.dataset.failed = String(failed);
+
+      const listEl = document.getElementById('test-results');
+      for (const item of results) {
+        const li = document.createElement('li');
+        li.textContent = `${item.pass ? 'PASS' : 'FAIL'} — ${item.name}` +
+          (item.pass ? '' : ` (expected ${JSON.stringify(item.expected)}, got ${JSON.stringify(item.actual)})`);
+        li.style.color = item.pass ? 'var(--success)' : 'var(--danger)';
+        li.style.fontSize = 'var(--text-sm)';
+        listEl.appendChild(li);
+      }
+    }
+
+    runTests();
+  </script>
+</body>
+</html>
